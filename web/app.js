@@ -81,7 +81,7 @@ function stopAll(){if(rafId)cancelAnimationFrame(rafId);rafId=null;if(camera){tr
   video=null;imageEl=null;S.landmarks=null;resetStack();setLive(false,'▶ start webcam',null);
   $('srcMeta').textContent='no signal';$('outMeta').textContent='idle';}
 async function ensureFaceMesh(){if(faceMesh)return;
-  faceMesh=new FaceMesh({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${f}`});
+  faceMesh=new FaceMesh({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/${f}`});
   faceMesh.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});
   faceMesh.onResults(r=>{S.landmarks=(r.multiFaceLandmarks&&r.multiFaceLandmarks[0])||null;});}
 function startPump(){camera=new Camera(video,{onFrame:async()=>{

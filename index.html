@@ -353,8 +353,8 @@
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466862/camera_utils.js" integrity="sha384-q1KhAZhJcJXr3zfC3Tz07pBqQSabwFIZhXlmlUAB8s0zk4ETWERkIKGBCFQ5Jc3e" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/face_mesh.js" integrity="sha384-nKiz5QrpRlMQLw5nrZcprT7N9vmmAcIgV8TuGuep4x91V4JIPsXa+D44Wxj0guoa" crossorigin="anonymous"></script>
 <script>
 "use strict";
 const R_EYE=[33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246,469,470,471,472,468];
@@ -470,7 +470,7 @@ function stopAll(){if(rafId)cancelAnimationFrame(rafId);rafId=null;
   $('srcMeta').textContent='no signal';$('outMeta').textContent='idle';}
 
 async function ensureFaceMesh(){if(faceMesh)return;
-  faceMesh=new FaceMesh({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/${f}`});
+  faceMesh=new FaceMesh({locateFile:f=>`https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/${f}`});
   faceMesh.setOptions({maxNumFaces:1,refineLandmarks:true,minDetectionConfidence:.5,minTrackingConfidence:.5});
   faceMesh.onResults(r=>{S.landmarks=(r.multiFaceLandmarks&&r.multiFaceLandmarks[0])||null;});}
 function startPump(){camera=new Camera(video,{onFrame:async()=>{
